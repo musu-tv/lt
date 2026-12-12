@@ -1,22 +1,165 @@
 <html>
 <head>
+ <title>Kempiniukas Plačiakelnis (1999) LT</title>
+<meta name="title" content="Kempiniukas Plačiakelnis (1999), Senoji Animacija Pasakos Musu-TV, Lietuvi&#353;ka televizija radio internete nemokamai filmai, serialai, online TV" />
+<meta name="description" content="Kempiniukas Plačiakelnis (1999), Senoji Animacija Pasakos Tiesiogine transliacija internetu filmai, serialai, TV per interneta, TV3 LNK internete,  фильмы и сериалы телевидение смотреть онлайн бесплатно, Discovery, Viasat sport" />
+<meta name="keywords" content="Kempiniukas Plačiakelnis (1999), Senoji Animacija Pasakos Musu-TV Free online TV, Lietuvi&#353;ka televizija internete nemokamai filmai, serialai, Tiesiogine transliacija internetu, TV per interneta, TV3 LNK internete, фильмы и сериалы телевидение смотреть онлайн бесплатно Discovery, Viasat sport" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 
-<title>Kempiniukas placiakelnis, Musu-TV, Lietuvi&#353;ka televizija internete nemokamai, filmai, serialai, фильмы и сериалы телевидение смотреть онлайн бесплатно</title>
-<meta name="title" content="Kempiniukas placiakelnis, Musu-TV, Lietuvi&#353;ka televizija radio internete nemokamai filmai, serialai, online TV" />
-<meta name="description" content="Kempiniukas placiakelnis, Tiesiogine transliacija internetu filmai, serialai, TV per interneta, TV3 LNK internete,  фильмы и сериалы телевидение смотреть онлайн бесплатно, Discovery, Viasat sport" />
-<meta name="keywords" content="Kempiniukas placiakelnis, Musu-TV Free online TV, Lietuvi&#353;ka televizija internete nemokamai filmai, serialai, Tiesiogine transliacija internetu, TV per interneta, TV3 LNK internete, фильмы и сериалы телевидение смотреть онлайн бесплатно Discovery, Viasat sport" />
-<meta name="owner" content="pcdivx@gmail.com" />
-<meta name="author" content="Musu-TV" />
-<meta http-equiv="expires" content="Mon, 31 Dec 2014 00:00:01 PST" />
-<meta http-equiv="content-language" content="English" />
-<meta name="robots" content="index,follow" />
-<meta name="revisit-after" content="4 weeks" />
+<style>
+  body {
+    background: #FFE4B5;
+    margin: 0;
+    padding: 0;
+  }
+  #player-container {
+    width: 635px;
+    height: 450px;
+    position: relative;
+    background: #000;
+    overflow: hidden;
+  }
+  #video-player {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+    background: #000;
+  }
+  #embed-player {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+    background: #000;
+  }
+  /* logotipas per vidurį viršuje */
+  #logo {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.7;
+    z-index: 5;
+    height: 30px;
+    width: auto;
+  }
+  /* vertikalus playlistas kairėje */
+  #playlist {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 85%;
+    width: 150px;
+    background: rgba(0,0,0,0.5);
+    padding: 5px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    overflow-y: auto;
+    z-index: 4;
+  }
+  #playlist div {
+    cursor: pointer;
+    padding: 6px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.1);
+    font-size: 13px;
+    color: #fff;
+    height: 40px;
+    line-height: 1.2em;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  #playlist div:hover {
+    background: rgba(255,255,255,0.2);
+  }
+  #playlist div.active {
+    background: rgba(41,128,185,0.75);
+  }
+  /* fullscreen mygtukas apačioje dešinėje */
+  #fullscreenBtn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 6;
+  }
+  #fullscreenBtn:hover { background: rgba(80,80,80,0.8); }
+  /* pradinio paveikslėlio stilius */
+  #preloader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* klaidos pranešimas */
+  #err-box {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    color: #ff6b6b;
+    font-size: 13px;
+    z-index: 6;
+    display: none;
+    background: rgba(0,0,0,0.7);
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+</style>
 
-<meta http-equiv="vw96.object type" content="Homepage" />
-<meta name="publisher" content="internetine-tv.narod.ru" />
-<link rel="icon" href="http://www.internetine-tv.narod.ru/icon.gif" type="image/x-icon">
-<link rel="shortcut icon"href="http://www.internetine-tv.narod.ru/icon.gif" type="image/x-icon">
+<style type="text/css">
+  .tooltip {
+    border-bottom: 1px dotted #000000; color: #000000; outline: none;
+    cursor: help; text-decoration: none;
+    position: relative;
+  }
+  .tooltip span {
+    margin-left: 999em;
+    position: absolute;
+  }
+  .tooltip:hover span {
+    border-radius: 5px 5px; -moz-border-radius: 5px; -webkit-border-radius: 5px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1); -webkit-box-shadow: 5px 5px rgba(0, 0, 0, 0.1); -moz-box-shadow: 5px 5px rgba(0, 0, 0, 0.1);
+    font-family: Calibri, Tahoma, Geneva, sans-serif;
+    position: absolute; left: 1em; top: 2em; z-index: 99;
+    margin-left: -10px; width: 350px;
+    margin-top: 0;
+  }
+  .tooltip:hover img {
+    border: 0; margin: -10px 0 0 -55px;
+    float: left; position: absolute;
+  }
+  .tooltip:hover em {
+    font-family: Candara, Tahoma, Geneva, sans-serif; font-size: 1.2em; font-weight: bold;
+    display: block; padding: 0.2em 0 0.6em 0;
+  }
+  .classic { padding: 0.8em 1em; }
+  .custom { padding: 0.5em 0.8em 0.8em 2em; }
+  * html a:hover { background: transparent; }
+  .classic {background: #FFFFAA; border: 1px solid #FFAD33; }
+  .critical { background: #FFCCAA; border: 1px solid #FF3334; }
+  .help { background: #9FDAEE; border: 1px solid #2BB0D7; }
+  .info { background: #9FDAEE; border: 1px solid #2BB0D7; }
+  .warning { background: #FFFFAA; border: 1px solid #FFAD33; }
+</style>
 
+<body oncopy="return false" oncontextmenu="return false">
+
+<!--######## Info  ######## -->
 
 <style type="text/css">
 
@@ -88,14 +231,245 @@
 
 		</style>
 
-
-</head>
-
-<BODY bgcolor=#FFE4B5 oncopy="return no_copy()" oncontextmenu="return false">
+  <!--######## Info  ######## -->
 
 
 
-<div class="vk_multifilm" style=""><iframe name="film_main" id="film_main" src="https://content.foto.my.mail.ru/mail/d_ball/16/h-1021.jpg" webkitAllowFullScreen mozallowfullscreen allowfullscreen frameborder="0" scrolling="no" height="465" width="633"></iframe>
+<div id="player-container">
+  <img id="logo" src="musu-tv.png" alt="Logo">
+
+  <!--######## PAVEIKSLELIS ######## -->
+  <img id="preloader" src="https://content.foto.my.mail.ru/mail/d_ball/16/h-1021.jpg" alt="Pradinis paveikslėlis">
+  <!--######## PAVEIKSLELIS ######## -->
+
+  <video id="video-player" controls playsinline></video>
+  <iframe id="embed-player" frameborder="0" allowfullscreen allow="autoplay; fullscreen"></iframe>
+
+  <div id="playlist"></div>
+  <button id="fullscreenBtn">⛶</button>
+  <div id="err-box"></div>
+</div>
+
+<script>
+
+  const videos = [
+
+    { title: "___  1  SEZONAS ___", type: "separator" },
+    { title: "1 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528550" },
+     { title: "2 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528551" },
+     { title: "3 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528552" },
+     { title: "4 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528553" },
+     { title: "5 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528554" },
+     { title: "6 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528555" },
+     { title: "7 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528556" },
+     { title: "8 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528557" },
+     { title: "9 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528558" },
+     { title: "10 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528559" },
+     { title: "11 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528560" },
+     { title: "12 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528561" },
+     { title: "13 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528562" },
+     { title: "14 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528563" },
+     { title: "15 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528564" },
+     { title: "16 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528565" },
+    { title: "17 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528566" },
+     { title: "18 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528567" },
+     { title: "19 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528568" },
+     { title: "20 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528569" },
+
+    { title: "___  2  SEZONAS ___", type: "separator" },
+    { title: "1 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528570" },
+     { title: "2 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528571" },
+     { title: "3 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528572" },
+     { title: "4 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528573" },
+     { title: "5 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528574" },
+     { title: "6 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528575" },
+     { title: "7 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528576" },
+     { title: "8 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528577" },
+     { title: "9 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528578" },
+     { title: "10 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528579" },
+     { title: "11 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528580" },
+     { title: "12 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528581" },
+     { title: "13 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528582" },
+     { title: "14 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528583" },
+     { title: "15 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528584" },
+     { title: "16 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528585" },
+    { title: "17 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528586" },
+     { title: "18 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528587" },
+     { title: "19 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528588" },
+     { title: "20 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528589" },
+
+    { title: "___  3  SEZONAS ___", type: "separator" },
+    { title: "1 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528592" },
+     { title: "2 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528593" },
+     { title: "3 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528594" },
+     { title: "4 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528595" },
+     { title: "5 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528596" },
+     { title: "6 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528597" },
+     { title: "7 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528598" },
+     { title: "8 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528599" },
+     { title: "9 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528600" },
+     { title: "10 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528601" },
+     { title: "11 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528602" },
+     { title: "12 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528603" },
+     { title: "13 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528604" },
+     { title: "14 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528605" },
+     { title: "15 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528606" },
+     { title: "16 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528607" },
+    { title: "17 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528608" },
+     { title: "18 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528610" },
+     { title: "19 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528611" },
+     { title: "20 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528612" },
+
+    { title: "___  4  SEZONAS ___", type: "separator" },
+    { title: "1a serija ", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528613" },
+    { title: "1b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528614" },
+     { title: "2a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528615" },
+    { title: "2b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528616" },
+     { title: "3a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528617" },
+    { title: "3b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528618" },
+     { title: "4a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528619" },
+    { title: "4b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528620" },
+     { title: "5a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528621" },
+    { title: "5b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528622" },
+     { title: "6a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528623" },
+    { title: "6b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528624" },
+     { title: "7 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528625" },
+    { title: "8 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528626" },
+     { title: "9a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528627" },
+    { title: "9b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528628" },
+     { title: "10a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528629" },
+    { title: "10b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528630" },
+     { title: "11a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528631" },
+    { title: "11b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528632" },
+     { title: "12a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528633" },
+    { title: "12b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528634" },
+     { title: "13a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528635" },
+    { title: "13b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528636" },
+     { title: "14a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528637" },
+    { title: "14b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528638" },
+     { title: "15a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528639" },
+    { title: "15b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528640" },
+     { title: "16a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528641" },
+    { title: "16b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528642" },
+    { title: "17a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528643" },
+    { title: "17b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528644" },
+     { title: "18a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528645" },
+    { title: "18b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528646" },
+     { title: "19a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528647" },
+    { title: "19b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528648" },
+     { title: "20a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528649" },
+     { title: "20b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528650" },
+
+    { title: "___  5  SEZONAS ___", type: "separator" },
+    { title: "1c serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528651" },
+     { title: "2a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528652" },
+    { title: "2b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528653" },
+     { title: "3 serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528654" },
+     { title: "4a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528655" },
+    { title: "4b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528656" },
+    { title: "4c serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528657" },
+     { title: "5a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528658" },
+     { title: "6a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528659" },
+    { title: "6b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528661" },
+     { title: "7a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528662" },
+    { title: "7b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528663" },
+     { title: "8a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528664" },
+    { title: "8b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528665" },
+     { title: "9a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528666" },
+    { title: "9b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528667" },
+     { title: "10a serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528668" },
+    { title: "10b serija", type: "embed", src: "https://my.mail.ru/video/embed/1360220699603528669" },
+
+   
+
+     { title: "Greitai daugiau", type: "embed", src: "https://my.mail.ru/video/embed/13602206996035 },
+  ];
+
+  const videoEl         = document.getElementById("video-player");
+  const embedEl         = document.getElementById("embed-player");
+  const playlistEl      = document.getElementById("playlist");
+  const playerContainer = document.getElementById("player-container");
+  const fullscreenBtn   = document.getElementById("fullscreenBtn");
+  const preloaderEl     = document.getElementById("preloader");
+  const errBox          = document.getElementById("err-box");
+
+  let currentIndex = -1;
+
+  function loadVideo(index) {
+    const item = videos[index];
+    if (item.type === "separator") return; // separatoriaus neskleidžiam
+
+    currentIndex = index;
+    errBox.style.display = "none";
+    preloaderEl.style.display = "none";   // slepiam pradinį paveikslėlį
+
+    if (item.type === "mp4") {
+      // sustabdom embed ir slepiam iframe
+      embedEl.src = "about:blank";
+      embedEl.style.display = "none";
+      // rodom video
+      videoEl.style.display = "block";
+      videoEl.src = item.src;
+      videoEl.load();
+      videoEl.play().catch(function () {}); // jei uždrausta — liks su mygtuku
+    } else if (item.type === "embed") {
+      // sustabdom mp4 ir slepiam video
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.load();
+      videoEl.style.display = "none";
+      // rodom iframe
+      embedEl.style.display = "block";
+      embedEl.src = item.src;
+    }
+
+    // pažymim aktyvią seriją playliste
+    const items = playlistEl.querySelectorAll("div");
+    items.forEach(function (d, i) {
+      d.classList.toggle("active", videos[i].type !== "separator" && i === index);
+    });
+  }
+
+  // sugeneruojam playlistą
+  videos.forEach((v, i) => {
+    const div = document.createElement("div");
+    div.textContent = v.title;
+    div.onclick = () => loadVideo(i);
+    playlistEl.appendChild(div);
+  });
+
+  // automatiškai sekanti serija pasibaigus (veikia tik mp4 —
+  // iframe pabaigos signalo iš kito domeno gauti neįmanoma)
+  videoEl.addEventListener("ended", () => {
+    for (let i = currentIndex + 1; i < videos.length; i++) {
+      if (videos[i].type !== "separator") { loadVideo(i); break; }
+    }
+  });
+
+  videoEl.addEventListener("error", () => {
+    const k = videoEl.error ? videoEl.error.code : "?";
+    errBox.style.display = "block";
+    errBox.textContent = "Klaida įkeliant " + (currentIndex + 1) + " seriją (kodas " + k + ")";
+  });
+
+  // playlisto rodymo/slepimo logika
+  let hideTimeout;
+  function showPlaylist() {
+    playlistEl.style.opacity = "1";
+    clearTimeout(hideTimeout);
+    hideTimeout = setTimeout(() => {
+      playlistEl.style.opacity = "0";
+    }, 6000);
+  }
+  playerContainer.addEventListener("mousemove", showPlaylist);
+  showPlaylist();
+
+  // fullscreen
+  fullscreenBtn.addEventListener("click", () => {
+    if (!document.fullscreenElement) playerContainer.requestFullscreen();
+    else document.exitFullscreen();
+  });
+</script>
 
 
 <p>
@@ -107,915 +481,7 @@
 <!-#################-->
 
 
- &nbsp <strong> Kempiniukas Plačiakelnis (1999) &nbsp 
-
-
-<select size="1" onchange="javascript:if(document.getElementById('film_main')) document.getElementById('film_main').src=this.value;">
-
-
-<option selected="selected" value="https://content.foto.my.mail.ru/mail/d_ball/16/h-1021.jpg">Serijos</option>
-
-
-<optgroup label="================">
-
-<optgroup label="-------------------">
-<optgroup label="1 sezonas">
-<optgroup label="-------------------">
-
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203414">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203276">1 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203418">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203321">2 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203481">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203419">3 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203546">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203501">4 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203574">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203551">5 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203625">6 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203599">6 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203684">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203674">7 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203753">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203692">8 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203821">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203802">9 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203942">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203876">10 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203991">11 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203975">11 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204030">12 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204023">12 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204340">13 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204328">13 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204349">14 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204342">14 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204354">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204353">15 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204358">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204357">16 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204374">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204368">17 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204387">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204377">18 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204409">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204391">19 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204451">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204416">20 serija EN</option>
-
-
-<optgroup label="-------------------">
-<optgroup label="2 sezonas">
-<optgroup label="-------------------">
-
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204463">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204459">1 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204468">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204466">2 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204472">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204471">3 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204586">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204581">4 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204614">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204601">5 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204639">6 serija</option> 
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204623">6 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204704">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204664">7 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204810">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6204742">8 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205617">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205615">9 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205619">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205618">10 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205620">11 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205666">12 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205633">12 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205720">13 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205691">13 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205786">14 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205764">14 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205815">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205805">15 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205845">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6205833">16 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208228">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208220">17 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208240">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208232">18 serijaEN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208266">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208241">19 serijaEN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208275">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208270">20 serija EN</option>
-
-<optgroup label="-------------------">
-<optgroup label="3 sezonas">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249301">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249285">1 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249557">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249308">2 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249570">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249560">3 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249588">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249578">4 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249611">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249596">5 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249640">6 serija</option> 
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249626">6 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249819">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249813">7 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249821">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249820">8 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249847">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249830">9 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249855">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249848">10 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249868">11 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249860">11 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249892">12 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249879">12 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249902">13 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249899">13 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249909">14 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249907">14 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249916">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249918">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249917">16 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249921">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249919">17 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249926">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249922">18 serijaEN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249928">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249927">19 serijaEN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249934">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6249931">20 serija EN</option>
-
-
-<optgroup label="-------------------">
-<optgroup label="4 sezonas">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132110">1a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132114">1b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132118">2a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132122">2b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132124">3a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132127">3b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132129">4a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132132">4b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132136">5a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132138">5b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132142">6a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132146">6b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132151">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6132157">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135867">9a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135873">9b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135876">10a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135877">10b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135878">11a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135879">11b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135884">12a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135886">12b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135891">13a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135893">13b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135898">14a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135903">14b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135907">15a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135976">15b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135910">16a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135912">16b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135915">17a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135917">17b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135920">18a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135923">18b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135926">19a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135928">19b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135930">20a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135931">20b serija</option>
-
-
-<optgroup label="-------------------">
-<optgroup label="5 sezonas">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135932">1c serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135934">2a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135938">2b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135939">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135941">4a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135944">4b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135946">4c serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135949">5a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135950">6a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6135952">6b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149016">7a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149017">7b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149018">8a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149019">8b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149020">9a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149021">9b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149022">10a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149023">10b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149024">10c serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149025">11a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149026">11b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149027">11c serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149028">12a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149029">12b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149030">12c serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149031">13a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149032">13b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149033">14a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149035">14b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149037">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149039">16a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149040">18a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149041">18b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149042">19b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149044">20a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149045">20b serija</option>
-
-
-<optgroup label="-------------------">
-<optgroup label="6 sezonas">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149046">1a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149048">1b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149049">2a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149050">2b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149052">3a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149054">3b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149056">4a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149057">4b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149058">5a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6149061">5b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152026">6a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152027">6b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152028">7a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152032">7b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152033">8a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152034">8b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152038">9a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152042">9b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152044">10a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152045">10b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152047">11a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152048">11b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152049">12a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152051">12b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152053">13a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152054">13b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152055">14a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152057">14b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152058">15a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152060">15b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152061">16a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152063">16b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152065">17a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152066">17b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152068">18a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152070">18b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152072">19a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152073">19b serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152076">20a serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152079">20b serija</option>
-
-<!--
-<optgroup label="-------------------">
-<optgroup label="7 sezonas">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872626">1</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872627">2</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872628">3</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872629">4</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872630">5</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872631">6</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872632">7</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872633">8</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872634">9</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872635">10</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872636">11</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872567">12</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872568">13</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872569">14</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872571">15</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872573">16</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872576">17</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872579">18</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872581">19</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872583">20</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872585">21</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872587">22</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872589">23</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872592">24</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872594">25</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=4872597">26</option>
--->
-
-<optgroup label="-------------------">
-<optgroup label="8 sezonas">
-<optgroup label="-------------------">
-
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6185468">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6185472">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6185469">6 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6185475">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6185661">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6186206">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6186208">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6186209">11 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6187024">12 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6187562">13 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6189805">14 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6190991">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6191005">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6191684">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6195781">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6195796">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6195861">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6198369">21 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6198380">22 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6198387">23 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6201312">24 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6201827">25 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6203232">26 serija</option>
-
-
-
-<optgroup label="-------------------">
-<optgroup label="9 sezonas">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6209555">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6209567">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6209569">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6210257">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6210265">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6211341">6 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6211347">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6213746">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6215368">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6215867">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6216755">11 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6217585">12 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6220709">13 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6152116">14 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157956">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157958">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157959">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157960">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157961">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157963">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6227764">21 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6230986">22 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6230988">23 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6231369">24 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6233502">25 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6233503">26 serija</option>
-
-
-</optgroup>
-
-
-<optgroup label="-------------------">
-<optgroup label="10 sezonas">
-<optgroup label="-------------------">
-
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157969">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157972">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157974">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157978">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157979">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157981">6 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157982">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157984">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157986">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157988">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6157990">11 serija</option>
-
-<optgroup label="-------------------">
-<optgroup label="11 sezonas">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160970">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160971">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160972">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160975">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160976">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160977">6 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160978">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160979">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160980">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160981">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160982">11 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6160983">12 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161002">13 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161003">14 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161009">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161024">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161033">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161040">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161069">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161085">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161104">21 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161121">22 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161168">23 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161198">24 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161204">25 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161245">26 serija</option>
-
-<optgroup label="------------------">
-<optgroup label="12 sezonas">
-<optgroup label="------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161259">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161269">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6161273">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6163631">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6163951">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6168883">6 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6172120">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6175315">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6175522">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6180408">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6180454">11 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6183474">12 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6184782">13 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6189035">14 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6189076">15 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6195075">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6195135">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6199316">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6200868">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208746">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6208748">21 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6212248">22 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6213758">23 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6219951">24 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6219953">25 serija</option>
-
-<optgroup label="------------------">
-<optgroup label="13 sezonas">
-<optgroup label="------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288106">16 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288108">17 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288109">18 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288119">19 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288120">20 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288122">21 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288123">22 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6288125">23 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6293292">24 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6293294">25 serija</option>
-
-<optgroup label="-------------------">
-<optgroup label="15 sezonas">
-<optgroup label="-------------------">
-
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214564">1 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214500">1 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214691">2 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214645">2 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214758">3 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214693">3 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214763">4 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214760">4 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214780">5 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214769">5 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214802">6 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214791">6 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214824">7 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214815">7 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214842">8 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214836">8 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6215026">9 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6214992">9 serija EN</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6215036">10 serija</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6215031">10 serija EN</option>
-
-
-
-<optgroup label="-------------------">
-<optgroup label="Laukite tesinio...">
-<optgroup label="-------------------">
-
-</optgroup>
-
-<optgroup label="================">
-
-
-<optgroup label="Filmai">
-<optgroup label="-------------------">
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6131197">  Kelnių paieškos (2025)</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6138938"> Kempiniuko filmas (2023)</option>
-<!--https://csst.online/embed/228403/-->
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6138937"> Bėganti kempinė (2020)</option>
-
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6138930">Kempiniukas plačiakelnis 3D (2015)</option>
-
-<option value="https://video.sibnet.ru/shell.php?videoid=6138936">Kempiniuko Filmas (2004)</option>
-
-</select>
+<strong>  &nbsp  &nbsp;  <font color="blue"></font><font color="green">Kempiniukas Plačiakelnis (1999)</font> &nbsp  &nbsp;
 
 <p>
 <!-#################-->
@@ -1072,27 +538,33 @@
 
 
 <center>
-<hr size=3 color=#FFE4B5>
-<p>
-<hr size=3 color=#FFE4B5>
-<p>
-<hr size=3 color=#FFE4B5>
-<p>
-<hr size=3 color=#FFE4B5>
-<p>
 
-<A HREF="http://www.internetine-tv.narod.ru" Target="_self"><img src=http://www.internetine-tv.narod.ru/home.png title="i pradini"></A> <p> &nbsp &nbsp Kempiniukas Plačiakelnis ziureti serialas смотреть онлайн online internetu internete nemokamai
+<hr size=3 color=#FFE4B5>
 
 <p>
 
-<script>
-function no_copy()
-{
-alert ("O dabar perkraukit savo PC! :)))")
-return false
-}
-</script>
+<hr size=3 color=#FFE4B5>
 
+<p>
+
+<hr size=3 color=#FFE4B5>
+
+<p>
+
+<hr size=3 color=#FFE4B5>
+
+<p>
+
+<hr size=3 color=#FFE4B5>
+
+<p>
+
+<hr size=3 color=#FFE4B5>
+
+<p>
+
+<A HREF="https://musu-tv.github.io/lt/" Target="_self"><img src=home.png title="i pradini"></A> <p><strong> &nbsp &nbsp Kempiniukas Plačiakelnis (1999) lt ziureti online  internetu internete nemokamai Senoji Animacija Pasakos filmai serialai  фильмы и сериалы телевидение смотреть онлайн бесплатно
 
 </body>
+</html>
 </html>
